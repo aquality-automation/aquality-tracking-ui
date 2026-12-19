@@ -123,8 +123,7 @@ export class PrintMilestoneComponent extends ModalComponent implements OnInit {
       lineHeight = 0.45;
     const textLines = this.doc
       .setTextColor(0, 0, 0)
-      .setFont('helvetica')
-      .setFontType('normal')
+      .setFont('helvetica', 'normal')
       .setFontSize(fontSize)
       .splitTextToSize(this.text, maxLineWidth);
     this.doc.text(textLines, 15, (this.other_toggles.find(t => t.option === ReportOptions.trend_chart_show).state ? 134 : 84));
@@ -175,7 +174,7 @@ export class PrintMilestoneComponent extends ModalComponent implements OnInit {
         final_result_name: {cellWidth: 20},
         test_resolution_name: {cellWidth: 25},
         comment: {cellWidth: 45},
-        issue: {cellWidth: 20}
+        issue: {cellWidth: 25}
       }
     };
     if (this.resultRows.length > 0) {
@@ -186,34 +185,34 @@ export class PrintMilestoneComponent extends ModalComponent implements OnInit {
   addStats() {
     const startHeight = 72;
     this.doc.setFontSize(20);
-    this.doc.setFontType('normal');
-    this.doc.text(22, startHeight, 'Total:');
-    this.doc.text(42, startHeight, `${this.total}`);
+    this.doc.setFont(undefined, 'normal');
+    this.doc.text('Total:', 22, startHeight);
+    this.doc.text(`${this.total}`, 42, startHeight);
     this.doc.setTextColor(204, 21, 0);
-    this.doc.text(78, startHeight, 'Failed:');
-    this.doc.text(102, startHeight, `${this.failed}`);
+    this.doc.text('Failed:', 78, startHeight);
+    this.doc.text(`${this.failed}`, 102, startHeight);
     this.doc.setTextColor(0, 153, 0);
-    this.doc.text(138, startHeight, 'Passed:');
-    this.doc.text(166, startHeight, `${this.passed}`);
+    this.doc.text('Passed:', 138, startHeight);
+    this.doc.text(`${this.passed}`, 166, startHeight);
 
     this.doc.setTextColor(204, 21, 0);
     this.doc.setFontSize(12);
-    this.doc.text(115, startHeight + 2, `/${(this.failed / this.total * 100).toFixed(2)}%`);
-    this.doc.text(90, startHeight + 6, `${this.appIssues} App Issues`);
+    this.doc.text(`/${(this.failed / this.total * 100).toFixed(2)}%`, 115, startHeight + 2);
+    this.doc.text(`${this.appIssues} App Issues`, 90, startHeight + 6);
 
     this.doc.setTextColor(0, 153, 0);
     this.doc.setFontSize(12);
-    this.doc.text(184, startHeight + 2, `/${(this.passed / this.total * 100).toFixed(2)}%`);
+    this.doc.text(`/${(this.passed / this.total * 100).toFixed(2)}%`, 184, startHeight + 2);
   }
 
   addMilestoneInfo() {
     const height = 37;
     const textsize = 40;
     if (this.milestone) {
-      this.doc.text(95, height + 10, this.cutText(this.milestone.name, textsize));
+      this.doc.text(this.cutText(this.milestone.name, textsize), 95, height + 10);
     }
     if (this.milestone) {
-      this.doc.text(75, height + 10, 'milestones:');
+      this.doc.text('milestones:', 75, height + 10);
     }
   }
 
@@ -244,16 +243,16 @@ export class PrintMilestoneComponent extends ModalComponent implements OnInit {
 
 
     this.doc.setFontSize(10);
-    this.doc.setFontType('normal');
+    this.doc.setFont(undefined, 'normal');
     this.doc.setTextColor(0, 0, 0);
-    this.doc.text(16, startHeight + 9, `${((this.testrunStats[0].total + 10) * 3 / 4).toFixed(0)}`);
-    this.doc.text(16, startHeight + 19, `${((this.testrunStats[0].total + 10) * 2 / 4).toFixed(0)}`);
-    this.doc.text(16, startHeight + 29, `${((this.testrunStats[0].total + 10) * 1 / 4).toFixed(0)}`);
+    this.doc.text(`${((this.testrunStats[0].total + 10) * 3 / 4).toFixed(0)}`, 16, startHeight + 9);
+    this.doc.text(`${((this.testrunStats[0].total + 10) * 2 / 4).toFixed(0)}`, 16, startHeight + 19);
+    this.doc.text(`${((this.testrunStats[0].total + 10) * 1 / 4).toFixed(0)}`, 16, startHeight + 29);
 
     this.doc.setFontSize(10);
-    this.doc.setFontType('bold');
+    this.doc.setFont(undefined, 'bold');
     this.doc.setTextColor(219, 219, 219);
-    this.doc.text(24, startHeight + 4, `Last ${trsNumber} Test Runs trend chart`);
+    this.doc.text(`Last ${trsNumber} Test Runs trend chart`, 24, startHeight + 4);
 
     failedPoints.forEach((point, index) => {
       this.doc.setDrawColor(204, 21, 0);
