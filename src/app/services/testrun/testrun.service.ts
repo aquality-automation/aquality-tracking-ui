@@ -40,7 +40,13 @@ export class TestRunService extends BaseHttpService {
 
   getTestsRunStats(testrun: TestRun, overlay: boolean = true): Promise<TestRunStat[]> {
     testrun = this.setProjectId(testrun);
-    return this.http.get<TestRunStat[]>('/stats/testrun', { params: this.convertToParams(testrun) }).toPromise();
+    const params = this.convertToParams({
+      id: testrun.id,
+      project_id: testrun.project_id,
+      test_suite_id: testrun.test_suite_id,
+      debug: testrun.debug
+    });
+    return this.http.get<TestRunStat[]>('/stats/testrun', { params }).toPromise();
   }
 
   getTestsRunLabels(id?: number) {

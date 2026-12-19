@@ -98,7 +98,7 @@ export class TestRunViewComponent implements OnInit {
   async setTestRunsToCompare() {
     this.testruns = await this.testrunService.getTestRun({
       project_id: this.projectId,
-      test_suite: { id: this.testrun.test_suite.id }
+      test_suite_id: this.testrun.test_suite_id || this.testrun.test_suite?.id
     });
     const currentTR = this.testruns.findIndex(x => x.id === this.testrun.id);
     this.nextTR = this.testruns[currentTR - 1] ? this.testruns[currentTR - 1].id : undefined;

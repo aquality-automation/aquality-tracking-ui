@@ -178,6 +178,11 @@ export class Row extends BaseElement {
     public async isRowEditable() {
         const columnsNumber = await this.getColumnsNumber();
         for (let i = 0; i < columnsNumber; i++) {
+            const cell = await this.getCellFromRow(i);
+            const isSelectorCell = await cell.element(by.css('input.ft-row-selector')).isPresent();
+            if (isSelectorCell) {
+                continue;
+            }
             const result = await this.isCellContainsEditableElement(i);
             if (result) {
                 logger.info(`Row editable by column ${i}`);

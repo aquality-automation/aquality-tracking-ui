@@ -16,9 +16,17 @@ export class DatepickerComponent implements OnChanges {
   constructor() { }
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (changes.model && typeof changes.model.currentValue === 'number') {
-      this.model = new Date(changes.model.currentValue);
+    if (changes.model) {
+      if (typeof changes.model.currentValue === 'number') {
+        this.model = new Date(changes.model.currentValue);
+      } else if (!changes.model.currentValue) {
+        this.model = null;
+      }
     }
+  }
+
+  clear() {
+    this.model = null;
   }
 
   onModelChange() {

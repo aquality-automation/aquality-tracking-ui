@@ -97,10 +97,6 @@ describe('Tests List:', () => {
                 return expect(suiteView.isTestPresent(test.name)).toBe(true, 'Cannot see test!');
             });
 
-            it('I can see tests', async () => {
-                return expect(suiteView.isTestPresent(test.name)).toBe(true, 'Cannot see test!');
-            });
-
             it('I cannot change tests', async () => {
                 return expect(suiteView.isTableEditable()).toBe(false, 'Table is editable!');
             });

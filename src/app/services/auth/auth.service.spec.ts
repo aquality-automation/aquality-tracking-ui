@@ -7,13 +7,12 @@ import { Router } from '@angular/router';
 describe('Service: Auth', () => {
   let service: AuthService;
   let httpMock: HttpTestingController;
-  let mockRouter = {
-    navigate: jasmine.createSpy('navigate'),
-  };
+  let mockRouter: jasmine.SpyObj<Router>;
   let mockCookieService: jasmine.SpyObj<CookieService>;
 
   beforeEach(() => {
     mockCookieService = jasmine.createSpyObj('CookieService', ['check', 'delete']);
+    mockRouter = jasmine.createSpyObj('Router', ['navigate']);
 
     TestBed.configureTestingModule({
       imports: [HttpClientTestingModule],
@@ -52,7 +51,15 @@ describe('Service: Auth', () => {
     await service.redirectToLogin();
 
     expect(mockRouter.navigate).toHaveBeenCalledWith(['/'], { queryParams: {} });
-});
+  });
+
+  it('should pass returnUrl to redirectToLogin', async () => {
+    mockRouter.navigate.and.returnValue(Promise.resolve(true));
+
+    await service.redirectToLogin('/projects');
+
+    expect(mockRouter.navigate).toHaveBeenCalledWith(['/'], { queryParams: { returnUrl: '/projects' } });
+  });
 
   it('should log out the user', () => {
     service.logOut();

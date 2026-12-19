@@ -64,7 +64,7 @@ export class DataTable implements OnChanges, DoCheck {
     }
 
     public getPage(): PageEvent {
-        return {activePage: this.mfActivePage, rowsOnPage: this.mfRowsOnPage, dataLength: this.mfData.length};
+        return {activePage: this.mfActivePage, rowsOnPage: this.mfRowsOnPage, dataLength: this.mfData ? this.mfData.length : 0};
     }
 
     public setPage(activePage: number, rowsOnPage: number): void {

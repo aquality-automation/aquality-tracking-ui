@@ -68,15 +68,14 @@ export class FilterHelper {
                     filter.dots.only ? filter.dots.only.join(',') : ''}_contains_${
                         filter.dots.contains ? filter.dots.contains.join(',') : ''}`;
         } else {
-            this.route.queryParams.subscribe(params => {
-                const filterKeys = Object.keys(params);
-                filterKeys.forEach(key => {
-                    if (!key.includes(filter.property)) {
-                        queryParam[key] = params[key];
-                    } else {
-                        queryParam[key] = '';
-                    }
-                });
+            const params = this.route.snapshot.queryParams;
+            const filterKeys = Object.keys(params);
+            filterKeys.forEach(key => {
+                if (!key.includes(filter.property)) {
+                    queryParam[key] = params[key];
+                } else {
+                    queryParam[key] = '';
+                }
             });
         }
         this.router.navigate([], { queryParams: queryParam, queryParamsHandling: 'merge' });
