@@ -37,7 +37,7 @@
               "node_modules/dragula/dist/dragula.min.js",
               "node_modules/jquery/dist/jquery.min.js",
               "node_modules/popper.js/dist/umd/popper.min.js",
-              "node_modules/jspdf/dist/jspdf.min.js",
+              "node_modules/jspdf/dist/jspdf.umd.min.js",
               "node_modules/jspdf-autotable/dist/jspdf.plugin.autotable.js",
               "node_modules/chart.js/dist/Chart.bundle.min.js",
               "node_modules/bootstrap/dist/js/bootstrap.min.js",

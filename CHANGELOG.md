@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 1.4.7 (2026-12-19)
+ - Added clear ("×") button for date filters in tables and widened date filter inputs so the full year fits -> aquality-automation/aquality-tracking#156
+ - Fixed missing pagination on Administration -> Users when there are more than 10 users -> aquality-automation/aquality-tracking#161
+ - Fixed incorrect `test_suite=[object Object]` query parameter sent in `/api/stats/testrun` and `/api/testrun` requests -> aquality-automation/aquality-tracking#151
+ - Fixed header alignment for the right-side user menu and icons
+ - Upgraded `jspdf` to `^2.5.1` and `jspdf-autotable` to `^3.5.31` (removed broken `file-saver` git dependency) and fixed `Issue` column header wrapping in PDF reports
+ - Debounced loader hiding and added in-flight deduplication to prevent UI flickering and duplicate requests on slow networks
+
 ## 1.4.6
  - fixed csv properties mapping for testrun-list 'Results As CSV' export
 

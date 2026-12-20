@@ -12,7 +12,7 @@ class PdfDocUtils {
     doc.setFontSize(20);
     doc.setFontSize(10);
     doc.setTextColor(168, 168, 168);
-    doc.text(42, 33, 'Aquality Tracking');
+    doc.text('Aquality Tracking', 42, 33);
     doc.setTextColor(0, 0, 0);
 
     doc.setDrawColor(168, 168, 168);
@@ -20,7 +20,7 @@ class PdfDocUtils {
     doc.line(72, 30, 72, 62);
 
     doc.setFontSize(10);
-    doc.text(170, 15, new Date().toDateString());
+    doc.text(new Date().toDateString(), 170, 15);
     return doc;
   }
 }

@@ -64,8 +64,7 @@
           </a>
 
 
-          <a class="nav-link" *ngIf="navigation.show && navigation.children" data-toggle="dropdown" href=""
-            class="dropdown-toggle">{{navigation.name}}
+          <a class="nav-link dropdown-toggle" *ngIf="navigation.show && navigation.children" data-toggle="dropdown" href="">{{navigation.name}}
             <span *ngIf="navigation.children" class="caret"></span></a>
           <ul class="dropdown-menu">
             <li *ngFor="let child of navigation.children">

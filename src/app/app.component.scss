@@ -12,15 +12,21 @@
     z-index: 100;
 }
 
+.navbar-nav {
+    align-items: center;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+}
+
 .icon {
     font-size: 20px;
+    display: inline-flex;
+    align-items: center;
 }
 
 .logout-nav {
     margin-left: 10px;
-}
-
-.nav-link:has(fa-icon) {
-    margin-bottom: -12px;
-    margin-top: -12px;
 }

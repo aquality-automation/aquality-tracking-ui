@@ -108,3 +108,13 @@
 .clear-range-filter {
   margin-left: 5px;
 }
+
+.date-filter-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.clear-date-filter {
+  padding: 2px 6px;
+}

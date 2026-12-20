@@ -56,7 +56,7 @@ export class PrintTestrunComponent extends ModalComponent implements OnInit {
         this.project = (await this.projectService.getProjects({ id: this.testrun.project_id }))[0];
         this.testrunStats = await this.testrunService.getTestsRunStats({
             project_id: this.testrun.project_id,
-            test_suite: this.testrun.test_suite
+            test_suite_id: this.testrun.test_suite_id || this.testrun.test_suite?.id
         });
 
         this.regenerate();
@@ -86,10 +86,10 @@ export class PrintTestrunComponent extends ModalComponent implements OnInit {
 
         this.doc.addImage(imgData, 'JPEG', 15, 15, 25, 25);
         this.doc.setFontSize(20);
-        this.doc.text(38, 28, this.cutText(this.project.name, 35));
+        this.doc.text(this.cutText(this.project.name, 35), 38, 28);
         this.doc.setFontSize(10);
         this.doc.setTextColor(168, 168, 168);
-        this.doc.text(42, 33, 'Aquality Tracking');
+        this.doc.text('Aquality Tracking', 42, 33);
         this.doc.setTextColor(0, 0, 0);
 
         this.doc.setDrawColor(168, 168, 168);
@@ -97,7 +97,7 @@ export class PrintTestrunComponent extends ModalComponent implements OnInit {
         this.doc.line(72, 30, 72, 62);
 
         this.doc.setFontSize(10);
-        this.doc.text(170, 15, new Date().toDateString());
+        this.doc.text(new Date().toDateString(), 170, 15);
 
         this.addTestrunInfo();
 
@@ -120,8 +120,7 @@ export class PrintTestrunComponent extends ModalComponent implements OnInit {
             lineHeight = 0.45;
         const textLines = this.doc
             .setTextColor(0, 0, 0)
-            .setFont('helvetica')
-            .setFontType('normal')
+            .setFont('helvetica', 'normal')
             .setFontSize(fontSize)
             .splitTextToSize(this.text, maxLineWidth);
         this.doc.text(textLines, 15, (this.showChart ? 134 : 84));
@@ -145,7 +144,7 @@ export class PrintTestrunComponent extends ModalComponent implements OnInit {
                 name: { cellWidth: 'auto' },
                 final_result_name: { cellWidth: 20 },
                 test_resolution_name: { cellWidth: 25 },
-                comment: { cellWidth: 45 },
+                issue: { cellWidth: 25 },
             }
         };
         if (this.rows.length > 0) {
@@ -156,43 +155,43 @@ export class PrintTestrunComponent extends ModalComponent implements OnInit {
     addStats() {
         const startHeight = 72;
         this.doc.setFontSize(20);
-        this.doc.setFontType('normal');
-        this.doc.text(22, startHeight, 'Total:');
-        this.doc.text(42, startHeight, `${this.total}`);
+        this.doc.setFont(undefined, 'normal');
+        this.doc.text('Total:', 22, startHeight);
+        this.doc.text(`${this.total}`, 42, startHeight);
         this.doc.setTextColor(204, 21, 0);
-        this.doc.text(78, startHeight, 'Failed:');
-        this.doc.text(102, startHeight, `${this.failed}`);
+        this.doc.text('Failed:', 78, startHeight);
+        this.doc.text(`${this.failed}`, 102, startHeight);
         this.doc.setTextColor(0, 153, 0);
-        this.doc.text(138, startHeight, 'Passed:');
-        this.doc.text(166, startHeight, `${this.passed}`);
+        this.doc.text('Passed:', 138, startHeight);
+        this.doc.text(`${this.passed}`, 166, startHeight);
 
         this.doc.setTextColor(204, 21, 0);
         this.doc.setFontSize(12);
-        this.doc.text(115, startHeight + 2, `/${(this.failed / this.total * 100).toFixed(2)}%`);
-        this.doc.text(90, startHeight + 6, `${this.appIssues} App Issues`);
+        this.doc.text(`/${(this.failed / this.total * 100).toFixed(2)}%`, 115, startHeight + 2);
+        this.doc.text(`${this.appIssues} App Issues`, 90, startHeight + 6);
 
         this.doc.setTextColor(0, 153, 0);
         this.doc.setFontSize(12);
-        this.doc.text(184, startHeight + 2, `/${(this.passed / this.total * 100).toFixed(2)}%`);
+        this.doc.text(`/${(this.passed / this.total * 100).toFixed(2)}%`, 184, startHeight + 2);
     }
 
     addTestrunInfo() {
         const height = 37;
         const textsize = 40;
         if (this.testrun.test_suite) {
-            this.doc.text(95, height, this.cutText(this.testrun.test_suite.name, textsize));
+            this.doc.text(this.cutText(this.testrun.test_suite.name, textsize), 95, height);
         }
-        this.doc.text(95, height + 5, this.cutText(this.testrun.build_name, textsize));
-        if (this.testrun.milestone) { this.doc.text(95, height + 10, this.cutText(this.testrun.milestone.name, textsize)); }
-        this.doc.text(95, height + 15, new Date(this.testrun.start_time).toLocaleString());
-        this.doc.text(95, height + 20, new Date(this.testrun.finish_time).toLocaleString());
+        this.doc.text(this.cutText(this.testrun.build_name, textsize), 95, height + 5);
+        if (this.testrun.milestone) { this.doc.text(this.cutText(this.testrun.milestone.name, textsize), 95, height + 10); }
+        this.doc.text(new Date(this.testrun.start_time).toLocaleString(), 95, height + 15);
+        this.doc.text(new Date(this.testrun.finish_time).toLocaleString(), 95, height + 20);
 
-        this.doc.setFontType('bold');
-        this.doc.text(75, height, 'Suite:');
-        this.doc.text(75, height + 5, 'Build:');
-        if (this.testrun.milestone) { this.doc.text(75, height + 10, 'Milestone:'); }
-        this.doc.text(75, height + 15, 'Started:');
-        this.doc.text(75, height + 20, 'Finished:');
+        this.doc.setFont(undefined, 'bold');
+        this.doc.text('Suite:', 75, height);
+        this.doc.text('Build:', 75, height + 5);
+        if (this.testrun.milestone) { this.doc.text('Milestone:', 75, height + 10); }
+        this.doc.text('Started:', 75, height + 15);
+        this.doc.text('Finished:', 75, height + 20);
     }
 
     addChart() {
@@ -223,16 +222,16 @@ export class PrintTestrunComponent extends ModalComponent implements OnInit {
 
 
         this.doc.setFontSize(10);
-        this.doc.setFontType('normal');
+        this.doc.setFont(undefined, 'normal');
         this.doc.setTextColor(0, 0, 0);
-        this.doc.text(16, startHeight + 9, `${((this.testrunStats[0].total + 10) * 3 / 4).toFixed(0)}`);
-        this.doc.text(16, startHeight + 19, `${((this.testrunStats[0].total + 10) * 2 / 4).toFixed(0)}`);
-        this.doc.text(16, startHeight + 29, `${((this.testrunStats[0].total + 10) * 1 / 4).toFixed(0)}`);
+        this.doc.text(`${((this.testrunStats[0].total + 10) * 3 / 4).toFixed(0)}`, 16, startHeight + 9);
+        this.doc.text(`${((this.testrunStats[0].total + 10) * 2 / 4).toFixed(0)}`, 16, startHeight + 19);
+        this.doc.text(`${((this.testrunStats[0].total + 10) * 1 / 4).toFixed(0)}`, 16, startHeight + 29);
 
         this.doc.setFontSize(10);
-        this.doc.setFontType('bold');
+        this.doc.setFont(undefined, 'bold');
         this.doc.setTextColor(219, 219, 219);
-        this.doc.text(24, startHeight + 4, `Last ${trsNumber} Test Runs trend chart`);
+        this.doc.text(`Last ${trsNumber} Test Runs trend chart`, 24, startHeight + 4);
 
         failedPoints.forEach((point, index) => {
             this.doc.setDrawColor(204, 21, 0);

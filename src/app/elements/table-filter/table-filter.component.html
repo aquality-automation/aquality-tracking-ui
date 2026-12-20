@@ -76,15 +76,20 @@
                             placeholder="{{col?.name}} Filter" maxlength="100"
                             (keyup)="handleFilterChange(col, $event.currentTarget.value)">
 
-                        <div *ngIf="col.type === 'date' && col.filter">
-                            <app-datepicker class="top-filter-date" [model]="getFilterDate(col.property, 'from')"
+                        <div *ngIf="col.type === 'date' && col.filter" class="date-filter-wrapper">
+                            <app-datepicker #fromPicker class="top-filter-date" [model]="getFilterDate(col.property, 'from')"
                                 (modelChange)="handleDateFilterUpdate({property:col.property, from:$event})"
-                                label="From" width="75">
+                                label="From" width="96">
                             </app-datepicker>
-                            <app-datepicker class="bottom-filter-date" [model]="getFilterDate(col.property, 'to')"
+                            <app-datepicker #toPicker class="bottom-filter-date" [model]="getFilterDate(col.property, 'to')"
                                 (modelChange)="handleDateFilterUpdate({property:col.property, to:$event})" label="To"
-                                width="75">
+                                width="96">
                             </app-datepicker>
+                            <button *ngIf="getFilterDate(col.property, 'from') || getFilterDate(col.property, 'to')"
+                                type="button" class="btn btn-sm btn-secondary clear-date-filter"
+                                title="Clear date filter" (click)="removeDateFilter(col.property, fromPicker, toPicker)">
+                                <fa-icon class="icon" [icon]="icons.faTimes"></fa-icon>
+                            </button>
                         </div>
                         <lookup class="ms-lookup-sm" [small]="true" [cutLongText]="true"
                             [model]="textFilterData(col.property)"
@@ -317,7 +322,7 @@
 
                             <a *ngIf="col.type === 'password'">Reset</a>
 
-                            <input *ngIf="col.type === 'selector'" [name]="'select_' + rowNum" type="checkbox"
+                            <input *ngIf="col.type === 'selector'" class="ft-row-selector" [name]="'select_' + rowNum" type="checkbox"
                                 [ngModel]="transformationsService.getPropertyValue(entity, col.property)"
                                 (ngModelChange)="setPropertyValue(entity, col.property, $event, false, false)" />
 

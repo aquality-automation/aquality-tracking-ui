@@ -6,6 +6,16 @@
     left: 0;
     background: #06050557;
     z-index: 1000;
+    animation: loader-fade-in 0.15s ease-in;
+}
+
+@keyframes loader-fade-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
 }
 
 .full-screen {

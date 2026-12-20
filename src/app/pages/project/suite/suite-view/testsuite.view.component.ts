@@ -121,7 +121,7 @@ export class TestSuiteViewComponent implements OnInit {
       this.testSuite = testSuites[0];
       this.calculateManualDuration();
       this.testrun = {
-        test_suite: { id: this.testSuite.id }
+        test_suite_id: this.testSuite.id
       };
       this.testruns = await this.testrunService.getTestRun(this.testrun);
     } else {

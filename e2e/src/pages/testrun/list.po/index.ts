@@ -1,7 +1,7 @@
 import { elements, names, columns } from './constants';
 import { BasePage } from '../../base.po';
 import { waiter } from '../../../utils/wait.util';
-import { promise } from 'protractor';
+import { browser, ExpectedConditions, promise } from 'protractor';
 
 class TestRunList extends BasePage {
     constructor() {
@@ -24,7 +24,8 @@ class TestRunList extends BasePage {
         return true;
     }
 
-    openTestRun(buildName: string) {
+    async openTestRun(buildName: string) {
+        await browser.wait(ExpectedConditions.presenceOf(elements.testrunsTable.element), 10000);
         return elements.testrunsTable.clickCell(columns.build, buildName, columns.build);
     }
 

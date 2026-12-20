@@ -645,6 +645,17 @@ export class TableFilterComponent implements OnInit, AfterViewInit, OnDestroy, O
     }
   }
 
+  removeDateFilter(property: string, fromPicker?: any, toPicker?: any) {
+    this.appliedFilters = this.appliedFilters.filter((x) => x.property !== property);
+    if (fromPicker) {
+      fromPicker.clear();
+    }
+    if (toPicker) {
+      toPicker.clear();
+    }
+    this.filterChange({ property });
+  }
+
   sendCustomEvent($event) {
     this.customEvent.emit($event);
   }
