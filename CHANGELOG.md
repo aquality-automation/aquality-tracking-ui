@@ -6,9 +6,7 @@
  - Fixed incorrect `test_suite=[object Object]` query parameter sent in `/api/stats/testrun` and `/api/testrun` requests -> aquality-automation/aquality-tracking#151
  - Fixed header alignment for the right-side user menu and icons
  - Upgraded `jspdf` to `^2.5.1` and `jspdf-autotable` to `^3.5.31` (removed broken `file-saver` git dependency) and fixed `Issue` column header wrapping in PDF reports
- - Updated `package-lock.json` to `lockfileVersion: 1` (Node 10 / npm 6) so `npm ci` and Docker builds work cleanly
- - Switched e2e `Dockerfile` to Chrome for Testing 114 and added `.dockerignore`
- - Fixed `rm -rm` typo in `runTests.sh` and expanded unit test mocks in `auth.service.spec.ts`
+ - Debounced loader hiding and added in-flight deduplication to prevent UI flickering and duplicate requests on slow networks
 
 ## 1.4.6
  - fixed csv properties mapping for testrun-list 'Results As CSV' export

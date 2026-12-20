@@ -66,4 +66,32 @@ describe('Service: Auth', () => {
     expect(localStorage.length).toBe(0);
     expect(mockCookieService.delete).toHaveBeenCalledWith('iio78', '/');
   });
+
+  it('should deduplicate concurrent isAuthorized calls and cache true result', async () => {
+    mockCookieService.check.and.returnValue(true);
+
+    const p1 = service.handleIsLogged();
+    const p2 = service.handleIsLogged();
+
+    const req = httpMock.expectOne('/users/isAuthorized');
+    req.flush({ id: 1 }, { headers: { accountMember: 'true' } });
+
+    expect(await p1).toBe(true);
+    expect(await p2).toBe(true);
+    expect(await service.handleIsLogged()).toBe(true);
+  });
+
+  it('should clear isAuthorized cache on logOut', async () => {
+    mockCookieService.check.and.returnValue(true);
+
+    const first = service.handleIsLogged();
+    httpMock.expectOne('/users/isAuthorized').flush({ id: 1 });
+    expect(await first).toBe(true);
+
+    service.logOut();
+
+    const second = service.handleIsLogged();
+    httpMock.expectOne('/users/isAuthorized').flush({ id: 2 });
+    expect(await second).toBe(true);
+  });
 });

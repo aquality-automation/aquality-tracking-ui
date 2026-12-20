@@ -73,6 +73,7 @@ export class ProjectHelper {
     public async openProject() {
         this.ifDisposed();
         await apiTokenAdministration.menuBar.clickLogo();
+        await projectList.waitForIsOpened();
         return projectList.openProject(this.project.name);
     }
 

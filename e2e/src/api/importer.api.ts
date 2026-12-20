@@ -1,4 +1,5 @@
 import { logger } from '../utils/log.util';
+import { waiter } from '../utils/wait.util';
 import { EditorAPI } from './editor.api';
 import { TestRun } from '../../../src/app/shared/models/testrun';
 
@@ -17,6 +18,7 @@ export enum ImportFormats {
 }
 
 const CHECK_IMPORTED_DELAY = 2000;
+const MAX_IMPORT_ATTEMPTS = 10;
 
 export class Importer extends EditorAPI {
 
@@ -28,27 +30,18 @@ export class Importer extends EditorAPI {
             throw Error('Import Failed!');
         }
 
-        return new Promise<TestRun[]>(async (resolve) => {
-            let imported: TestRun[]  = await this.isAllBuildsAreImported(buildNames);
-            if (imported.length > 0) {
-                logger.info(`Import was finished Successfully`);
-                resolve(imported);
-            }
+        let imported: TestRun[] = [];
+        const isImported = await waiter.forTrue(async () => {
+            imported = await this.isAllBuildsAreImported(buildNames);
+            return imported.length > 0;
+        }, MAX_IMPORT_ATTEMPTS, CHECK_IMPORTED_DELAY);
 
-            setTimeout(async () => {
-                imported = await this.isAllBuildsAreImported(buildNames);
-                if (imported.length > 0) {
-                    logger.info(`Import was finished Successfully`);
-                    resolve(imported);
-                }
-
-                setTimeout(async () => {
-                    imported = await this.isAllBuildsAreImported(buildNames);
-                    logger.info(`Import was finished Successfully, but testrun was not created yet.`);
-                    resolve(imported);
-                }, CHECK_IMPORTED_DELAY);
-            }, CHECK_IMPORTED_DELAY);
-        });
+        if (isImported) {
+            logger.info(`Import was finished Successfully`);
+        } else {
+            logger.info(`Import was finished Successfully, but testrun was not created yet.`);
+        }
+        return imported;
     }
 
     public async executeCucumberImport(suiteName: string, files: object[], fileNames: string[]): Promise<TestRun[]> {
